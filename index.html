@@ -7,65 +7,83 @@
   <meta name="description" content="Simon Benhaiem – PhD candidate at Ghent University. Imprecise probabilities and e-values.">
   <style>
     :root {
-      --text: #1f1f1f;
-      --muted: #666;
+      --text: #222;
       --link: #1a4f8b;
-      --rule: #e3e3e3;
+      --rule: #d9d9d9;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 17px;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 18px;
       line-height: 1.6;
       color: var(--text);
       background: #fff;
     }
     main {
-      max-width: 720px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 48px 24px 64px;
+      padding: 40px 26px 48px;
     }
+
+    /* Header */
     h1 {
-      font-size: 2rem;
+      text-align: center;
+      font-size: 2.6rem;
       font-weight: normal;
-      margin: 0 0 8px;
+      margin: 16px 0 18px;
     }
-    nav { margin-bottom: 32px; }
-    nav a { margin-right: 18px; }
-    h2 {
-      font-size: 1.25rem;
-      font-weight: normal;
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 4px;
-      margin: 40px 0 16px;
+    nav {
+      text-align: center;
+      margin-bottom: 44px;
     }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    nav a { margin: 0 16px; }
+
+    /* Links: underlined, like a classic academic page */
+    a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: #0d2f57; }
+
+    /* Intro: text left, framed photo right */
     .intro {
       display: flex;
-      gap: 28px;
+      justify-content: space-between;
       align-items: flex-start;
+      gap: 32px;
     }
+    .intro .text { flex: 1; max-width: 580px; }
+    .intro .text p { margin: 0 0 16px; }
     .intro img {
-      width: 170px;
+      width: 340px;
       height: auto;
-      border-radius: 4px;
+      padding: 3px;
+      border: 1px solid #bbb;
+      background: #fff;
       flex-shrink: 0;
     }
-    .intro p { margin-top: 0; }
-    ul.papers { list-style: none; padding: 0; margin: 0; }
-    ul.papers li { margin-bottom: 18px; }
-    .title { font-weight: bold; }
-    .meta { color: var(--muted); font-size: 0.95rem; }
-    footer {
-      margin-top: 56px;
-      color: var(--muted);
-      font-size: 0.85rem;
+
+    /* Sections */
+    hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 38px 0;
     }
-    @media (max-width: 560px) {
-      .intro { flex-direction: column; }
-      .intro img { width: 140px; }
+    h2 {
+      font-size: 1.45rem;
+      font-weight: normal;
+      margin: 0 0 18px;
+    }
+    .sub { font-weight: bold; margin: 0 0 14px; }
+    ul { margin: 0; padding-left: 40px; }
+    li { margin-bottom: 8px; }
+
+    footer p { margin: 0; }
+
+    @media (max-width: 720px) {
+      h1 { font-size: 2.1rem; }
+      nav a { margin: 0 10px; }
+      .intro { flex-direction: column-reverse; align-items: center; }
+      .intro img { width: 240px; }
+      ul { padding-left: 24px; }
     }
   </style>
 </head>
@@ -81,16 +99,18 @@
   </nav>
 
   <section class="intro">
-    <img src="files/profile.jpeg" alt="Photo of Simon Benhaiem">
-    <div>
+    <div class="text">
       <p>
-        I am a PhD candidate in Mathematical Engineering at
-        <a href="https://www.ugent.be">Ghent University</a>,
-        supervised by Jasper De Bock and Alexander Erreygers.
+        Welcome! I am a PhD candidate in Mathematical Engineering at
+        <a href="https://www.ugent.be">Ghent University</a>.
+        My supervisors are Jasper De Bock and Alexander Erreygers.
       </p>
       <p>
         My research is on imprecise probabilities and e-values.
         I am currently working on imprecise Markov chains.
+      </p>
+      <p>
+        Email: <a href="mailto:simon.benhaiem@ugent.be">simon.benhaiem@ugent.be</a>
       </p>
       <p>
         <a href="https://scholar.google.com/citations?user=HXDSpyUAAAAJ">Google Scholar</a> ·
@@ -98,29 +118,33 @@
         <a href="https://github.com/simon-benhaiem">GitHub</a>
       </p>
     </div>
+    <img src="files/profile.jpeg" alt="Simon Benhaiem">
   </section>
 
-  <h2 id="research">Research</h2>
+  <hr>
 
-  <h3 class="meta">Working papers</h3>
-  <ul class="papers">
-    <!-- Copy this <li> block for each paper -->
-    <li>
-      <span class="title">My Statistics is Better than Yours</span><br>
-      <span class="meta">arXiv, 2025</span> ·
-      <a href="files/mystatistics.pdf">PDF</a>
-    </li>
-  </ul>
+  <section id="research">
+    <h2>Research</h2>
+    <p class="sub">Working papers</p>
+    <ul>
+      <!-- Copy this <li> line for each paper -->
+      <li><em>My Statistics is Better than Yours</em>, arXiv, 2025 (<a href="files/mystatistics.pdf">PDF</a>)</li>
+    </ul>
+  </section>
 
-  <h2 id="teaching">Teaching</h2>
-  <ul class="papers">
-    <li>
-      <span class="title">Non-linear Dynamics and Chaos</span><br>
-      <span class="meta">Ghent University · Teaching assistant · 2026–2027</span>
-    </li>
-  </ul>
+  <hr>
 
-  <footer>Last updated: December 2026</footer>
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <p class="sub">Ghent University<span style="font-weight:normal">, 2026–2027</span></p>
+    <ul>
+      <li>Teaching assistant - Non-linear Dynamics and Chaos</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <footer><p>Last updated: December 2026</p></footer>
 
 </main>
 </body>
